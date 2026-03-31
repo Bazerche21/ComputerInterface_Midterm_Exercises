@@ -1,0 +1,36 @@
+Assignment 1: FileSearch (Files + Directories)
+
+Description:
+Create a Java application called FileSearch that searches files and checks their integrity using hashes.
+
+Commands:
+- search <directory> <filename>
+- list <directory>
+- hash <file>
+
+Requirements:
+
+1. search <directory> <filename>
+- Search for a file inside a directory (including subdirectories)
+- Print full path if found
+
+2. list <directory>
+- Display all files and directories
+- Show:
+  - name
+  - type (file/directory)
+  - size (files only)
+
+3. hash <file>
+- Generate SHA-256 hash of a file
+
+Additional Requirements:
+- Use Files.walk() for recursion
+- Use MessageDigest for hashing
+- Handle invalid input and paths
+- Format output clearly
+
+Learning Objectives:
+- Directory traversal
+- File handling
+- Hashing basics

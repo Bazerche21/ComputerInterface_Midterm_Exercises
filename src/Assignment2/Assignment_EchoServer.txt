@@ -1,0 +1,33 @@
+Assignment 2: EchoServer (Threads + Sockets)
+
+Description:
+Create a Java application called EchoServer that handles multiple clients and responds to commands.
+
+Requirements:
+
+Server:
+- Runs on port 8081
+- Accepts multiple clients
+- Each client handled in a separate thread
+
+Client Commands:
+- ECHO <message>
+- TIME
+- EXIT
+
+Server Responses:
+
+1. ECHO <message>
+- Returns the same message
+
+2. TIME
+- Returns current date and time
+
+3. EXIT
+- Disconnects the client
+
+Additional Requirements:
+- Print thread name and received command on server
+- Handle invalid commands
+- Handle client disconnect safely
+

@@ -1,0 +1,48 @@
+Assignment 5: FileStats (Files + Directories)
+
+Description:
+Create a Java application called FileStats that analyzes files and groups them by type.
+
+Commands:
+- stats <directory>
+- count <directory> <extension>
+- largest <directory>
+
+Requirements:
+
+1. stats <directory>
+- Display:
+  - Total number of files
+  - Total number of directories
+  - Total size of all files
+
+Example:
+$ java FileStats stats .
+Total files: 10
+Total directories: 3
+Total size: 24567 bytes
+
+2. count <directory> <extension>
+- Count how many files have a given extension
+
+Example:
+$ java FileStats count . txt
+Number of .txt files: 5
+
+3. largest <directory>
+- Find the largest file in the directory (including subdirectories)
+
+Example:
+$ java FileStats largest .
+Largest file: video.mp4 (1024000 bytes)
+
+Additional Requirements:
+- Use Files.walk()
+- Handle invalid directories
+- Use proper error handling
+- Format output clearly
+
+Learning Objectives:
+- Directory traversal
+- Filtering files
+- Aggregating data (count, sum, max)

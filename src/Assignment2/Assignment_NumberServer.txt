@@ -1,0 +1,45 @@
+Assignment 6: NumberServer (Threads + Sockets)
+
+Description:
+Create a Java application called NumberServer that processes number-related commands from clients.
+
+Requirements:
+
+Server:
+- Runs on port 8082
+- Accepts multiple clients
+- Each client handled in a separate thread
+
+Client Commands:
+PRIME <number>
+EVEN <number>
+FACT <number>
+EXIT
+
+Server Responses:
+
+1. PRIME <number>
+PRIME 17 -> PRIME
+PRIME 20 -> NOT PRIME (divisible by 2)
+
+2. EVEN <number>
+EVEN 10 -> EVEN
+EVEN 7 -> ODD
+
+3. FACT <number>
+FACT 5 -> 120
+
+4. EXIT
+- Disconnect client
+
+Additional Requirements:
+- Use Runnable or Thread
+- Print thread name and command on server
+- Handle invalid commands and non-numeric input
+- Handle client disconnect safely
+
+Learning Objectives:
+- Command parsing
+- Multi-threaded server
+- Handling multiple operations
+- Input validation
