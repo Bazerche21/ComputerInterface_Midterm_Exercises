@@ -1,0 +1,69 @@
+Assignment 7: FileInspector (Files + Directories)
+
+Description:
+Create a Java application called FileInspector that works with both files and directories.
+
+Commands:
+- info <path>
+- list <directory>
+- find <directory> <filename>
+
+Requirements:
+
+1. info <path>
+- Works for both file and directory
+- Display:
+  - Name
+  - Absolute path
+  - Type (File / Directory)
+  - Size:
+      * File -> actual size
+      * Directory -> total size of all files inside
+  - Last modified time
+
+Example:
+$ java FileInspector info test.txt
+Name: test.txt
+Type: File
+Size: 120 bytes
+Path: /home/user/test.txt
+Modified: 2026-03-20 14:30:00
+
+$ java FileInspector info myFolder
+Name: myFolder
+Type: Directory
+Size: 5420 bytes
+Path: /home/user/myFolder
+Modified: 2026-03-20 10:00:00
+
+2. list <directory>
+- List all files and directories (including subdirectories)
+- Display:
+  - name
+  - type
+  - size (files only)
+
+Example:
+file1.txt | File | 120 bytes
+docs | Directory | 0 bytes
+
+3. find <directory> <filename>
+- Search for file recursively
+
+Example:
+Found: /home/user/docs/file1.txt
+
+If not found:
+File not found
+
+Additional Requirements:
+- Use Files.walk()
+- Use BasicFileAttributes
+- Handle invalid paths
+- Format output clearly
+
+Learning Objectives:
+- Work with files and directories
+- Recursive traversal
+- File metadata
+- Combining multiple concepts
