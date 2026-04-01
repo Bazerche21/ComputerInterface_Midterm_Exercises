@@ -1,0 +1,129 @@
+FILE COMPARE SERVER – REQUIREMENTS
+
+-------------------------------------
+OVERVIEW
+-------------------------------------
+You must implement a multi-threaded server in Java that compares two files sent by a client.
+
+The server must handle multiple clients at the same time and process file comparison requests using threads.
+
+-------------------------------------
+SERVER REQUIREMENTS
+-------------------------------------
+1. Use ServerSocket.
+2. Listen on a fixed port (e.g., 8083).
+3. Run continuously using a loop (while true).
+
+4. For each client connection:
+   - Accept the connection using accept().
+   - Print "Client connected".
+   - Create a new thread to handle the client.
+
+-------------------------------------
+CLIENT INPUT FORMAT
+-------------------------------------
+The client sends commands in the following format:
+
+COMPARE <file1> <file2>
+
+Example:
+COMPARE file1.txt file2.txt
+
+-------------------------------------
+COMMAND REQUIREMENTS
+-------------------------------------
+1. Split the input into parts.
+2. The input must contain exactly 3 parts:
+   - Command
+   - File1
+   - File2
+
+3. The command must be "COMPARE".
+
+If invalid:
+ERROR: Usage -> COMPARE <file1> <file2>
+
+-------------------------------------
+FILE VALIDATION
+-------------------------------------
+Before comparing files:
+
+1. Check if both files exist:
+   Output: ERROR: File not found
+
+2. Check if both are regular files (not directories):
+   Output: ERROR: Must be regular files
+
+-------------------------------------
+FILE COMPARISON LOGIC
+-------------------------------------
+1. Read both files as byte arrays.
+2. Compare their sizes:
+   - If different → DIFFERENT
+
+3. Compare byte-by-byte:
+   - If any byte differs → DIFFERENT
+   - If all bytes match → IDENTICAL
+
+-------------------------------------
+THREADING REQUIREMENTS
+-------------------------------------
+1. Each client runs in its own thread.
+2. Each request creates a task (Runnable).
+3. The task:
+   - Processes the command
+   - Sends the result to the client
+
+-------------------------------------
+EXIT COMMAND
+-------------------------------------
+If the client sends:
+
+EXIT
+
+The server must:
+   - Respond with "Goodbye"
+   - Close the connection
+
+-------------------------------------
+INPUT VALIDATION
+-------------------------------------
+Handle the following cases:
+
+- Empty input → ERROR: Empty input
+- Wrong format → ERROR: Usage -> COMPARE <file1> <file2>
+- File not found → ERROR: File not found
+- Not a file → ERROR: Must be regular files
+- IOException → ERROR: <message>
+
+-------------------------------------
+NETWORK COMMUNICATION
+-------------------------------------
+Use:
+- BufferedReader for input
+- PrintWriter for output (auto flush enabled)
+
+-------------------------------------
+EXAMPLE INTERACTION
+-------------------------------------
+Client:
+COMPARE a.txt b.txt
+
+Server:
+IDENTICAL
+
+Client:
+COMPARE a.txt c.txt
+
+Server:
+DIFFERENT
+
+Client:
+EXIT
+
+Server:
+Goodbye
+
+-------------------------------------
+END OF REQUIREMENTS
+-------------------------------------
