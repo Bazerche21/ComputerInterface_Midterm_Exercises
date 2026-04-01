@@ -1,0 +1,164 @@
+MULTI COMMAND SERVER – REQUIREMENTS
+
+---
+
+## OVERVIEW
+
+You must implement a multi-threaded server in Java that can handle multiple clients simultaneously and process different commands sent by clients.
+
+The server listens on a specific port and creates a new thread for each client connection.
+
+---
+
+## SERVER REQUIREMENTS
+
+1. The server must:
+
+   * Use ServerSocket
+   * Listen on a fixed port (e.g., 8080)
+   * Run continuously using a loop (while true)
+
+2. For each client connection:
+
+   * Accept the connection using accept()
+   * Create a new thread
+   * Assign a handler class (implements Runnable)
+
+3. The server must support multiple clients at the same time using threads.
+
+---
+
+## CLIENT INPUT FORMAT
+
+The client sends a single line of text in the format:
+
+```
+<command> <number>
+```
+
+Examples:
+prime 17
+even 10
+square 5
+
+---
+
+## SUPPORTED COMMANDS
+
+1. PRIME
+
+   * Check if the number is prime
+   * Output:
+     PRIME
+     NOT PRIME
+
+2. EVEN
+
+   * Check if the number is even or odd
+   * Output:
+     EVEN
+     ODD
+
+3. SQUARE
+
+   * Calculate the square of the number
+   * Output:
+     number * number
+
+---
+
+## INPUT VALIDATION
+
+The server must handle invalid inputs:
+
+1. Empty input:
+   Output: INVALID INPUT
+
+2. Incorrect format (not exactly 2 parts):
+   Output: INVALID COMMAND FORMAT
+
+3. Non-integer value:
+   Output: INVALID NUMBER
+
+4. Unknown command:
+   Output: UNKNOWN COMMAND
+
+---
+
+## THREAD HANDLER REQUIREMENTS
+
+The handler class must:
+
+* Implement Runnable
+* Override the run() method
+* Use:
+  BufferedReader (input)
+  PrintWriter (output)
+
+Steps inside run():
+
+1. Read client input
+2. Validate input
+3. Parse command and number
+4. Execute the correct operation
+5. Send response to client
+6. Close the socket
+
+---
+
+## NETWORK COMMUNICATION
+
+Use:
+
+* clientSocket.getInputStream()
+* clientSocket.getOutputStream()
+
+Wrap streams with:
+
+* BufferedReader
+* InputStreamReader
+* PrintWriter (auto flush = true)
+
+---
+
+## EXAMPLE INTERACTION
+
+Client sends:
+prime 7
+
+Server responds:
+PRIME
+
+Client sends:
+even 9
+
+Server responds:
+ODD
+
+Client sends:
+square 4
+
+Server responds:
+16
+
+---
+
+## ERROR HANDLING
+
+The program must:
+
+* Catch IOException
+* Catch NumberFormatException
+* Close socket in finally block
+
+---
+
+## BONUS (OPTIONAL)
+
+* Print thread name for each request
+* Log client connections
+* Improve output messages
+
+---
+
+## END OF REQUIREMENTS
